@@ -1,0 +1,278 @@
+📘 1️⃣ Linear Regression
+🔹 Definition:
+
+Linear Regression is a supervised machine learning algorithm used for predicting continuous numerical values based on one or more independent variables.
+It assumes a linear relationship between the input (X) and output (Y).
+
+⚙️ Mathematical Equation:
+𝑌 =𝛽0+𝛽1𝑋1+𝛽2𝑋2+...+𝛽𝑛𝑋𝑛+𝜀
+Where:
+𝑌
+Y → Dependent variable (output)
+𝑋𝑖 Xi→ Independent variable (input feature)
+
+𝛽 𝑖βi→ Coefficients (weights)
+
+𝛽0β0 → Intercept
+ε → Random error term
+
+🧠 Intuition:
+
+The algorithm tries to find a best-fit straight line (regression line) through the data points that minimizes the error (difference between actual and predicted values).
+
+The best fit is found using the Least Squares Method, which minimizes:
+
+Sum of Squared Errors=∑(𝑌actual−𝑌predicted)2
+
+✅ Advantages:
+Simple and easy to interpret. Works well for linearly related data. Fast and computationally efficient.
+⚠️ Disadvantages:
+Assumes linear relationship (not suitable for non-linear data). Sensitive to outliers. Poor performance if features are highly correlated (multicollinearity).
+📘 Example Use Cases:
+Predicting house prices
+Forecasting sales or income
+Estimating demand or cost
+
+2️⃣ Decision Tree Regression
+🔹 Definition:
+
+Decision Tree Regression is a non-linear regression algorithm that uses a tree-like structure to predict a continuous target variable.
+It splits the data into smaller and smaller subsets based on conditions, forming decision nodes and leaf nodes.
+
+⚙️ How It Works:
+The algorithm splits the data on a feature that reduces the variance the most.
+Each split (node) divides data into homogeneous groups.
+The process continues until a stopping criterion is met (like max depth).
+The leaf node represents the predicted value (average of all samples in that node).
+
+🧮 Mathematical Concept:
+
+At each node, it chooses the split that minimizes Mean Squared Error (MSE):
+𝑀𝑆𝐸
+=1/𝑛 * ∑(𝑌𝑖−𝑌^)2
+✅ Advantages:
+Handles non-linear relationships.
+Easy to visualize and interpret.
+No need for feature scaling.
+Captures complex patterns easily.
+
+⚠️ Disadvantages:
+Can easily overfit the training data.
+Sensitive to small data variations.
+Less stable — small data changes can create a different tree.
+📘 Example Use Cases:
+Predicting property values
+Estimating medical costs
+Predicting equipment failure time
+💻 Line-by-Line Explanation — Uber Fare Prediction using Linear Regression & Random Forest Regression
+🧩 1️⃣ Importing Required Libraries
+
+1. import pandas as pd
+Imports the Pandas library for handling and analyzing tabular data.
+
+2. import numpy as np
+Imports the NumPy library for numerical operations and mathematical functions.
+
+3. import matplotlib.pyplot as plt
+Imports Matplotlib for data visualization (used for plotting graphs like boxplots).
+
+4. import warnings
+Imports the warnings library to control or ignore warning messages.
+
+5. warnings.filterwarnings("ignore")
+Suppresses all warning messages for cleaner output display.
+
+📊 2️⃣ Loading and Inspecting the Dataset
+
+6. data = pd.read_csv("uber.csv")
+Loads the Uber dataset from a CSV file into a DataFrame named data.
+
+7. df = data.copy()
+Creates a copy of the original dataset for safe manipulation (so the original remains unchanged).
+
+8. df.head()
+Displays the first five rows of the dataset to get an overview of the columns and data.
+
+9. df.info()
+Displays data types, non-null counts, and memory usage for all columns in the DataFrame.
+
+🕒 3️⃣ Converting Date-Time Column
+
+10. df["pickup_datetime"] = pd.to_datetime(df["pickup_datetime"])
+Converts the “pickup_datetime” column from string/object type to datetime format, making it easier to extract time-based features.
+
+11. df.info()
+Re-checks the DataFrame information to confirm that “pickup_datetime” has been successfully converted to datetime64[ns] type.
+
+📈 4️⃣ Descriptive Statistics and Missing Values
+
+12. df.describe()
+Generates summary statistics (mean, median, std deviation, min, max) for all numeric columns.
+
+13. df.isnull().sum()
+Counts the number of missing values in each column of the dataset.
+
+🔍 5️⃣ Checking Correlation and Columns
+
+14. df.select_dtypes(include=[np.number]).corr()
+Computes the correlation matrix for all numeric features to identify relationships between variables.
+
+15. print(df.columns)
+Prints the list of all column names in the dataset to check which features are available.
+
+🧹 6️⃣ Handling Missing Values and Outliers
+
+16. df.dropna(inplace=True)
+Removes all rows containing missing values (NaN) to ensure the model trains on complete data.
+
+17. plt.boxplot(df['fare_amount'])
+Creates a boxplot for the “fare_amount” column to visually detect outliers (values far away from most data points).
+
+18.
+
+q_low = df["fare_amount"].quantile(0.01)
+q_hi  = df["fare_amount"].quantile(0.99)
+
+
+Finds the 1st and 99th percentiles of the “fare_amount” column.
+Values outside this range are considered outliers.
+
+19.
+
+df = df[(df["fare_amount"] < q_hi) & (df["fare_amount"] > q_low)]
+
+
+Removes outliers by keeping only the rows where “fare_amount” lies between the 1st and 99th percentile.
+
+20. df.isnull().sum()
+Rechecks for any missing values after cleaning.
+
+🤖 7️⃣ Preparing Data for Machine Learning
+
+21. from sklearn.model_selection import train_test_split
+Imports a function to split data into training and testing sets for model evaluation.
+
+⚙️ 8️⃣ Feature and Label Preparation
+
+22.
+
+x['pickup_datetime'] = pd.to_numeric(pd.to_datetime(x['pickup_datetime']))
+
+
+Converts the “pickup_datetime” column into a numeric timestamp so it can be used as a numerical input feature.
+
+23.
+
+x = x.loc[:, x.columns.str.contains('^Unnamed')]
+
+
+Selects only columns that match a specific naming pattern (here, columns starting with “Unnamed”).
+⚠️ (This line seems incorrect in context — likely a coding mistake. Normally, you’d select relevant numerical columns instead.)
+
+24.
+
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=1)
+
+
+Splits the dataset into:
+
+Training data (80%) → used to train the model
+
+Testing data (20%) → used to evaluate model performance
+random_state=1 ensures reproducible results.
+
+📈 9️⃣ Linear Regression Model
+
+25. from sklearn.linear_model import LinearRegression
+Imports the LinearRegression class from Scikit-learn.
+
+26. lrmodel = LinearRegression()
+Creates an instance of the Linear Regression model.
+
+27. lrmodel.fit(x_train, y_train)
+Fits (trains) the model on the training dataset, learning the relationship between input features (x_train) and target variable (y_train).
+
+28. predict = lrmodel.predict(x_test)
+Uses the trained Linear Regression model to predict fare_amount for the test data.
+
+29. print(predict)
+Displays the predicted fare amounts generated by the model.
+
+📊 🔟 Evaluating Linear Regression
+
+30.
+
+from sklearn.metrics import mean_squared_error, r2_score
+
+
+Imports evaluation metrics:
+
+Mean Squared Error (MSE) → measures average squared difference between predicted and actual values.
+
+R² Score → measures how well the model fits the data (1 = perfect fit, 0 = poor fit).
+
+31.
+
+lr_rmse = np.sqrt(mean_squared_error(y_test, predict))
+lr_r2 = r2_score(y_test, predict)
+
+
+Calculates:
+
+RMSE (Root Mean Square Error) → square root of MSE, shows average prediction error.
+
+R² Score → explains variance captured by the model.
+
+32.print("Linear Regression → RMSE:", lr_rmse, "R²:", lr_r2)
+
+Prints the evaluation metrics of the Linear Regression model.
+
+🌲 11️⃣ Random Forest Regressor
+
+33. from sklearn.ensemble import RandomForestRegressor
+Imports the Random Forest Regressor — an ensemble model combining multiple decision trees.
+
+34.rfrmodel = RandomForestRegressor(n_estimators=100, random_state=101)
+
+Creates a Random Forest model with:
+
+100 decision trees (n_estimators=100)
+
+random_state=101 for reproducibility.
+
+35. rfrmodel.fit(x_train, y_train)
+Trains the Random Forest model on the training dataset.
+
+36. rfrmodel_pred = rfrmodel.predict(x_test)
+Generates predictions for the test dataset using the trained Random Forest model.
+
+37. print(rfrmodel_pred)
+Displays the predicted fare amounts from the Random Forest model.
+
+🧮 12️⃣ Evaluating Random Forest Regression
+
+38.
+
+rfr_rmse = np.sqrt(mean_squared_error(y_test, rfrmodel_pred))
+rfr_r2 = r2_score(y_test, rfrmodel_pred)
+Computes the RMSE and R² Score for the Random Forest predictions.
+
+39.
+print("Random Forest → RMSE:", rfr_rmse, "R²:", rfr_r2)
+Prints the performance metrics for the Random Forest model.
+
+🧠 Summary of the Code Workflow
+Step	Description
+1.	Imported libraries and suppressed warnings
+2.	Loaded and cleaned Uber fare dataset
+3.	Converted datetime column to usable numeric format
+4.	Removed missing values and outliers
+5.	Split data into training and testing sets
+6.	Trained Linear Regression model and evaluated it
+7.	Trained Random Forest Regressor and evaluated it
+8.	Compared both models using RMSE and R² metrics
+🧩 Evaluation Metrics Meaning
+Metric	Meaning	Ideal Value
+RMSE	Measures average prediction error	Lower is better
+R² Score	Measures how well model explains variance	Closer to 1 is better
+

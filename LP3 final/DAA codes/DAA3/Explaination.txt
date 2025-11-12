@@ -1,0 +1,134 @@
+🧩 What is a Greedy Algorithm?
+A Greedy Algorithm is a problem-solving technique that builds up a solution step by step, choosing the best possible (local optimum) choice at each step, with the hope that these local choices will lead to a globally optimal solution.
+👉 In simple terms:
+At each step, the algorithm picks the option that looks best right now without worrying about future consequences.
+
+⚙️ Working Principle
+Start with an empty solution.
+Choose the best available option (based on some criterion).
+Check feasibility — if it’s valid, include it in the solution.
+Repeat until the complete solution is formed.
+End with the final (hopefully optimal) solution.
+
+🧩 Definition
+The Fractional Knapsack Problem is a greedy algorithm–based optimization problem in which you need to maximize profit by selecting items to include in a knapsack (bag) with a limited weight capacity.
+Unlike the 0/1 Knapsack problem, here you can take fractions of items — i.e., you can take a part of an item if the full item doesn’t fit.
+🧠 Problem Statement
+Given:
+A set of n items, each with:
+Weight (wᵢ)
+Value (vᵢ)
+A knapsack capacity (W).
+Goal:
+Choose items (or fractions of items) such that:
+Total weight ≤ W
+Total value is maximized
+⚙️ Key Idea (Greedy Approach)
+The algorithm is based on value-to-weight ratio:
+Value per weight ratio=
+Steps:
+Compute the ratio 
+𝑣𝑖
+/𝑤𝑖
+ for all items.
+Sort items in descending order of this ratio.
+Start filling the knapsack with items:
+Take the full item if it fits.
+Otherwise, take the fraction of the item that fits.
+Stop when the knapsack is full.
+
+| Type                 | Complexity | Explanation                          |
+| -------------------- | ---------- | ------------------------------------ |
+| **Time Complexity**  | O(n log n) | Due to sorting by value/weight ratio |
+| **Space Complexity** | O(1)       | Uses constant extra space            |
+
+Real-life example?
+Loading a cargo truck with items of different weights and values to maximize profit.
+
+💻 Line-by-Line Explanation – Fractional Knapsack Program
+🧩 1️⃣ Function Definition
+def fractional_knapsack():
+Defines a function named fractional_knapsack which performs the entire process of taking input, applying the greedy algorithm, and printing the maximum value.
+🧮 2️⃣ Taking Input from the User
+
+n = int(input("Enter number of items: "))
+Prompts the user to enter the total number of items available.
+weights = [] and values = []
+Creates two empty lists to store the weight and value of each item.
+
+🧾 3️⃣ Inputting Weights and Values
+
+print("\nEnter weight and value for each item (separated by space):")
+Instructs the user to input both weight and value together.
+for i in range(n):
+Loops through all items to take their individual details.
+
+w, v = map(float, input(f"Item {i+1}: ").split())
+Takes two floating-point numbers as input — weight (w) and value (v) — on the same line.
+
+weights.append(w) and values.append(v)
+Stores each item’s weight and value into their respective lists.
+
+🎒 4️⃣ Taking Knapsack Capacity
+
+capacity = float(input("\nEnter knapsack capacity: "))
+Takes the total weight capacity of the knapsack (maximum weight it can hold).
+
+⚙️ 5️⃣ Fractional Knapsack Logic (Greedy Algorithm)
+
+res = 0.0
+Initializes the result variable res to store the total maximum value gained.
+
+items = sorted(zip(weights, values), key=lambda x: x[1] / x[0], reverse=True)
+
+Combines the weight and value of each item using zip().
+
+Sorts the items in descending order of their value-to-weight ratio (v/w) using a lambda function.
+
+This ensures we pick the most valuable item per unit weight first.
+
+🔁 6️⃣ Selecting Items for the Knapsack
+
+print("\nItem selection process:")
+Displays the heading before showing which items are chosen.
+
+for weight, value in items:
+Iterates through each item in sorted order.
+
+if capacity <= 0:
+If the knapsack is full (no remaining capacity), break out of the loop.
+
+✅ Case 1: Item Fits Completely
+
+if weight <= capacity:
+If the item can fully fit inside the knapsack:
+
+res += value → Add the full value of the item.
+
+capacity -= weight → Subtract the item’s weight from the remaining capacity.
+
+print(f" Took full item (weight={weight}, value={value})") → Display that the full item was taken.
+
+⚠️ Case 2: Item Fits Partially
+
+else:
+If the item cannot fit entirely, take only a fraction of it.
+
+res += capacity * (value / weight) → Add proportional value of the part taken.
+
+print(f" Took {capacity} weight fraction of item (weight={weight}, value={value})") → Display how much weight fraction was taken.
+capacity = 0 → Knapsack becomes full; stop further selection.
+
+🧾 7️⃣ Display Final Result
+print(f"\n Maximum value in knapsack = {res:.2f}")
+Displays the maximum total value that can be obtained, formatted to two decimal places.
+
+🚀 8️⃣ Program Execution Entry Point
+if __name__ == "__main__":
+Ensures that this code runs only when the file is executed directly (not imported as a module).
+fractional_knapsack()
+Calls the main function to execute the program.
+| Type                 | Complexity | Explanation                          |
+| -------------------- | ---------- | ------------------------------------ |
+| **Time Complexity**  | O(n log n) | Due to sorting by value/weight ratio |
+| **Space Complexity** | O(n)       | For storing item weights and values  |

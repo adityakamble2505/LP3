@@ -1,0 +1,114 @@
+🎓 Viva Questions and Answers – Fibonacci Series (Recursive & Non-Recursive)
+1️⃣ What is the Fibonacci Series?
+Answer:
+The Fibonacci Series is a sequence of numbers where each number is the sum of the two preceding numbers.
+It starts with 0 and 1, and continues as:
+0,1,1,2,3,5,8,13,21,...
+2️⃣ What is the difference between recursive and non-recursive Fibonacci?
+Answer:
+Recursive: Uses a function that calls itself repeatedly until a base condition is met.
+Non-Recursive (Iterative): Uses loops to calculate Fibonacci numbers sequentially without recursion.
+
+3️⃣ What is recursion?
+Answer:
+Recursion is a technique in which a function calls itself to solve smaller instances of the same problem.
+It continues until a base condition stops the recursion.
+
+4️⃣ What is the base condition in your recursive function?
+Answer:
+If n <= 1, the function returns n.
+This prevents infinite recursion by providing a stopping condition.
+
+5️⃣ Why is recursion slower for Fibonacci?
+Answer:
+Because recursive Fibonacci recalculates the same values multiple times.
+For example, to compute F(5), it computes F(3) and F(4), and each of those again computes F(2) and F(3) — causing exponential time complexity.
+
+6️⃣ What is the time complexity of recursive Fibonacci?
+Answer:
+O(2ⁿ) — because each function call generates two more recursive calls, leading to exponential growth.
+
+7️⃣ What is the space complexity of recursive Fibonacci?
+Answer:
+O(n) — because each recursive call adds a new frame to the call stack, and the maximum depth of recursion is n.
+
+8️⃣ What is the time complexity of non-recursive Fibonacci?
+Answer:
+O(n) — because it computes the Fibonacci series using a single loop from 2 to n.
+
+9️⃣ What is the space complexity of non-recursive Fibonacci?
+
+Answer:
+O(1) — since it uses only three variables (n1, n2, n3) regardless of input size.
+
+🔟 Which approach is more efficient and why?
+Answer:
+The non-recursive approach is more efficient because it:
+Avoids repeated calculations,
+Uses less memory, and
+Executes faster.
+
+11️⃣ What does time.time() do in your program?
+Answer:
+time.time() returns the current time in seconds since the epoch (1970).
+It is used to calculate execution time by recording the start and end times of function execution.
+
+12️⃣ Why do you multiply the time difference by 1,000,000?
+Answer:
+To convert the time from seconds to microseconds for more precise measurement of execution time.
+
+13️⃣ What is the purpose of the if __name__ == "__main__": statement?
+Answer:
+It ensures that the main() function runs only when the file is executed directly, not when it’s imported as a module into another program.
+14️⃣ What happens if we remove the base condition in recursion?
+Answer:
+The function would call itself infinitely, leading to a RecursionError or stack overflow.
+
+15️⃣ What are the advantages of recursion?
+Answer:
+Easier to read and implement for problems that have a recursive nature (like tree traversal).
+Reduces code length and improves clarity for mathematical problems.
+
+16️⃣ What are the disadvantages of recursion?
+Answer:
+Slower execution due to repeated function calls.
+High memory usage because of stack frames.
+Can cause stack overflow for large input sizes.
+
+17️⃣ Why is recursion called a divide-and-conquer technique?
+Answer:
+Because it divides a big problem into smaller subproblems, solves them recursively, and combines their results.
+
+18️⃣ What is iteration?
+Answer:
+Iteration is the process of repeating a set of instructions using loops (like for or while) until a condition is met.
+
+19️⃣ What are the advantages of iteration over recursion?
+Answer:
+Faster and uses less memory.
+No function call overhead.
+Suitable for simple, repetitive tasks.
+20️⃣ Can recursion be replaced with iteration?
+Answer:
+Yes, any recursive algorithm can be implemented using loops and stacks, although sometimes it becomes less readable.
+
+21️⃣ What does your program display in the output?
+Answer:
+Fibonacci sequence generated using recursion.
+Fibonacci sequence generated using iteration.
+Execution time (in microseconds) for both methods.
+Time and space complexities for comparison.
+
+22️⃣ What happens if you input a large value of n (e.g., 40 or 50)?
+Answer:
+The recursive method will take a very long time due to repeated computations, while the non-recursive version will complete almost instantly.
+
+23️⃣ How can recursive Fibonacci be optimized?
+Answer:
+Using Dynamic Programming or Memoization, where previously computed Fibonacci numbers are stored and reused, reducing time complexity from O(2ⁿ) to O(n).
+
+25️⃣ What are your final observations from this experiment?
+Answer:
+Recursive Fibonacci is conceptually simple but inefficient for large inputs.
+Non-recursive Fibonacci is fast, memory-efficient, and preferred for performance.
+Execution time proves that iteration outperforms recursion in practical applications.

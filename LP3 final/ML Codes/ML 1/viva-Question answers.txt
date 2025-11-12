@@ -1,0 +1,209 @@
+🎓 Viva Questions & Answers – Uber Fare Prediction Project
+1️⃣ What is the objective of your project?
+
+Answer:
+The objective of my project is to predict the fare amount of Uber rides using historical ride data.
+I used Linear Regression and Random Forest Regression models to estimate the fare based on features such as pickup time, location, distance, and passenger count.
+
+2️⃣ Which dataset did you use and what does it contain?
+Answer:
+I used the Uber dataset (uber.csv) which contains details of Uber trips such as:
+pickup_datetime
+pickup_latitude and dropoff_latitude
+pickup_longitude and dropoff_longitude
+passenger_count
+fare_amount (target variable to predict)
+
+3️⃣ What is the target (dependent) variable in your project?
+Answer:
+The target variable is “fare_amount”, which represents the total fare charged for each Uber ride.
+
+4️⃣ What are the independent (feature) variables?
+
+Answer:
+The independent variables include:
+pickup_datetime
+pickup_latitude, pickup_longitude
+dropoff_latitude, dropoff_longitude
+passenger_count
+These features influence the total fare.
+
+5️⃣ Why did you convert pickup_datetime to datetime format?
+Answer:
+The original column was in string format.
+Converting it to datetime allows us to extract time-based features like hour, day, month, or convert it to numeric values for model training.
+
+6️⃣ Why did you drop missing values?
+Answer:
+Missing values can mislead the model or cause errors during training.
+I used df.dropna() to remove rows containing null values to ensure the model learns from complete and reliable data.
+
+7️⃣ What are outliers and how did you handle them?
+Answer:
+Outliers are extreme values that differ significantly from the rest of the data (for example, an abnormally high fare).
+I detected them using a boxplot and removed them using the 1st and 99th percentile thresholds:
+q_low = df["fare_amount"].quantile(0.01)
+q_hi = df["fare_amount"].quantile(0.99)
+This ensures the model isn’t influenced by unrealistic fares.
+
+8️⃣ What is feature scaling, and did you use it here?
+Answer:
+Feature scaling means normalizing data so all features have a similar range.
+It helps algorithms that depend on distance metrics (like KNN or SVM).
+In this case, I didn’t need explicit scaling because Linear Regression and Random Forest handle numerical ranges adequately.
+
+9️⃣ Why did you split the data into training and testing sets?
+Answer:
+Splitting helps evaluate model performance on unseen data.
+I used an 80–20 split:
+Training set (80%) → To train the model.
+Testing set (20%) → To validate its predictive power.
+
+10️⃣ What is Linear Regression and how does it work?
+Answer:
+Linear Regression is a supervised learning algorithm that models the relationship between independent variables (X) and dependent variable (Y) using a straight line:
+
+It finds the best-fitting line that minimizes the Mean Squared Error (MSE) between predicted and actual values.
+
+11️⃣ What is Random Forest Regression and how does it differ from Linear Regression?
+Answer:
+Random Forest Regression is an ensemble learning algorithm that combines multiple Decision Trees and averages their predictions for better accuracy.
+Unlike Linear Regression (which assumes a linear relationship), Random Forest can capture non-linear patterns and is less affected by outliers.
+
+12️⃣ What is the meaning of “ensemble learning”?
+
+Answer:
+Ensemble learning means combining multiple models (like many decision trees in Random Forest) to get a stronger and more accurate final model than any single model.
+
+13️⃣ What metrics did you use to evaluate the models?
+
+Answer:
+I used:
+
+RMSE (Root Mean Square Error) → Measures average prediction error.
+
+R² Score (Coefficient of Determination) → Shows how well the model explains the variance in the target variable.
+
+14️⃣ What are RMSE and R² mathematically?
+
+Answer:
+
+Lower RMSE = Better accuracy.
+
+Higher R² (close to 1) = Better model fit.
+
+15️⃣ What were your model’s results?
+
+Answer:
+Linear Regression: Produced moderate accuracy with higher error (RMSE).
+Random Forest Regression: Gave better R² and lower RMSE, indicating higher accuracy and better generalization.
+
+16️⃣ Why does Random Forest perform better than Linear Regression?
+Answer:
+Because Random Forest:
+Handles non-linear relationships effectively.
+Is robust to outliers.
+Averages multiple trees, reducing variance and overfitting.
+Linear Regression is limited to linear patterns only.
+17️⃣ What is overfitting and how can it be prevented?
+Answer:
+Overfitting happens when a model performs well on training data but poorly on test data.
+It can be prevented by:
+
+Using train-test split or cross-validation.
+
+Reducing model complexity.
+
+Using ensemble methods like Random Forest.
+
+18️⃣ What does random_state mean in your code?
+
+Answer:
+random_state ensures reproducibility of results by controlling the random number generator used for splitting or training.
+
+19️⃣ Why did you use both models instead of just one?
+
+Answer:
+Using both helps in comparing model performance:
+
+Linear Regression serves as a baseline (simple and interpretable).
+
+Random Forest shows how much improvement non-linear ensemble methods can bring.
+
+20️⃣ What are the main limitations of your project?
+
+Answer:
+
+Limited dataset size.
+
+Missing or incomplete location features (like actual distance).
+
+Some time-based or weather-related features were not included.
+These could affect the prediction accuracy.
+
+21️⃣ What improvements can be made to your project?
+
+Answer:
+
+Add new features (distance, traffic, time of day).
+
+Use feature scaling and encoding for categorical data.
+
+Try other regression models like Gradient Boosting or XGBoost.
+
+Perform hyperparameter tuning for better model performance.
+
+22️⃣ What is the advantage of using RMSE over MSE?
+
+Answer:
+RMSE is in the same units as the target variable (fare amount), making it easier to interpret.
+For example, if RMSE = 2.5, it means the model’s average prediction error is ₹2.5.
+
+23️⃣ What does a negative R² score indicate?
+
+Answer:
+A negative R² means the model is performing worse than a simple average model — it’s not fitting the data at all.
+
+24️⃣ How does Random Forest handle missing values or outliers?
+
+Answer:
+Random Forest is robust — it:
+
+Averages multiple trees, so outliers have less impact.
+
+Can handle missing values internally during splitting by considering alternative paths.
+
+25️⃣ What are your main conclusions from this project?
+
+Answer:
+Data cleaning and outlier removal significantly improved model performance.
+Random Forest Regression outperformed Linear Regression due to its non-linear and ensemble nature.
+The project demonstrates how machine learning can predict real-world continuous values (like fares) with good accuracy.
+
+🧠 Bonus: Quick 1-Liner Viva Summary
+Concept	Short Answer
+Project Goal	Predict Uber fare amount
+Algorithms Used	Linear Regression & Random Forest Regression
+Best Model	Random Forest
+Metrics Used	RMSE, R² Score
+Why Random Forest	Handles non-linearity and outliers better
+Outlier Handling	Removed 1st & 99th percentile
+Data Cleaning	Dropped null values
+Overfitting Prevention	Train-test split
+Library Used	Scikit-learn
+Key Conclusion	Ensemble models perform better than simple ones
+
+| Metric          | Formula                                                       | Ideal Outcome        |   |                |
+| --------------- | ------------------------------------------------------------- | -------------------- | - | -------------- |
+| **MSE**         | ( \frac{1}{n}\sum(Y_i - \hat{Y}_i)^2 )                        | Lower = Better       |   |                |
+| **RMSE**        | ( \sqrt{\frac{1}{n}\sum(Y_i - \hat{Y}_i)^2} )                 | Lower = Better       |   |                |
+| **MAE**         | ( \frac{1}{n}\sum                                             | Y_i - \hat{Y}_i      | ) | Lower = Better |
+| **R² Score**    | ( 1 - \frac{\sum(Y_i - \hat{Y}_i)^2}{\sum(Y_i - \bar{Y})^2} ) | Closer to 1 = Better |   |                |
+| **Adjusted R²** | ( 1 - \frac{(1 - R^2)(n - 1)}{n - p - 1} )                    | Higher = Better      |   |                |
+
+Viva Tip (Memorize These 1-liners):
+
+RMSE → Measures average error size.
+R² Score → Measures how well the model fits.
+Random Forest Formula → Average of many Decision Trees.
+Linear Regression Formula → Y = β₀ + β₁X + ε

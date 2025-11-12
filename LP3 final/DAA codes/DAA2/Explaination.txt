@@ -1,0 +1,256 @@
+🧩 What is a Greedy Algorithm?
+A Greedy Algorithm is a problem-solving technique that builds up a solution step by step, choosing the best possible (local optimum) choice at each step, with the hope that these local choices will lead to a globally optimal solution.
+👉 In simple terms:
+At each step, the algorithm picks the option that looks best right now without worrying about future consequences.
+
+⚙️ Working Principle
+Start with an empty solution.
+Choose the best available option (based on some criterion).
+Check feasibility — if it’s valid, include it in the solution.
+Repeat until the complete solution is formed.
+End with the final (hopefully optimal) solution.
+
+🧩 What is Huffman Encoding?
+Huffman Encoding is a data compression algorithm used to reduce the size of data without losing any information.
+It is a type of lossless compression technique, meaning that the original data can be perfectly reconstructed from the compressed data.
+The main idea behind Huffman Encoding is:
+👉 “Assign shorter binary codes to more frequent characters and longer codes to less frequent ones.”
+This reduces the total number of bits needed to represent the data.
+🔢 Example
+Let’s say we have these characters and their frequencies:
+Character	Frequency
+A	5
+B	9
+C	12
+D	13
+E	16
+F	45
+🧮 Steps in Huffman Encoding
+
+Step 1: Create a leaf node for each character and its frequency.
+Step 2: Build a binary tree using the following rule:
+
+Pick two nodes with the smallest frequency.
+
+Combine them into a new node whose frequency is the sum of the two.
+
+Repeat this until only one node remains (the root of the Huffman Tree).
+
+Step 3: Assign binary codes:
+Left branch → 0
+Right branch → 1
+
+Step 4: Read the binary code for each character from the root to its leaf.
+| Character | Frequency | Code |
+| --------- | --------- | ---- |
+| F         | 45        | 0    |
+| C         | 12        | 100  |
+| D         | 13        | 101  |
+| A         | 5         | 1100 |
+| B         | 9         | 1101 |
+| E         | 16        | 111  |
+
+✅ Result:
+The string AABCD will be encoded as → 11001101100101.
+This uses fewer bits than fixed-length encoding (like ASCII).
+In fixed-length encoding (like ASCII), each character uses the same number of bits (e.g., 8 bits).
+But Huffman Encoding uses variable-length codes — short for common symbols and long for rare ones — achieving efficient compression.
+Field	Use
+File Compression	Used in formats like ZIP, GZIP
+Image Compression	Used in JPEG image format
+Multimedia	Used in MP3, MPEG encoding
+Data Transmission	Reduces bandwidth by sending fewer bits
+Text Storage	Compresses text files without losing characters
+| Parameter            | Description                           |
+| -------------------- | ------------------------------------- |
+| **Time Complexity**  | O(n log n) (due to tree construction) |
+| **Space Complexity** | O(n)                                  |
+| **Type**             | Lossless Compression                  |
+
+
+💻 Line-by-Line Explanation – Huffman Encoding Program
+🧩 1️⃣ Importing Required Library
+
+1. import heapq
+Imports the heapq module, which provides a priority queue implementation.
+It helps efficiently access and remove the node with the smallest frequency during tree construction.
+
+🌳 2️⃣ Defining the Huffman Tree Node Class
+
+2.
+
+class Node:
+    def __init__(self, freq, symbol, left=None, right=None):
+
+
+Defines a Node class to represent each node in the Huffman tree.
+Each node contains a symbol (character), its frequency, and pointers to left and right child nodes.
+
+3. self.freq = freq
+Stores the frequency of the character (how many times it appears in data).
+
+4. self.symbol = symbol
+Stores the symbol (character) itself (e.g., ‘A’, ‘B’, etc.).
+
+5. self.left = left
+Pointer to the left child node.
+
+6. self.right = right
+Pointer to the right child node.
+
+7. self.huff = ''
+Stores the binary code (0 or 1) assigned during tree construction.
+
+8.
+
+def __lt__(self, nxt):
+    return self.freq < nxt.freq
+
+
+This method makes the Node class comparable based on frequency.
+It allows heapq to sort nodes automatically by frequency when pushing or popping them.
+
+🧮 3️⃣ Printing Huffman Codes
+
+9.
+
+def print_nodes(node, val=''):
+
+
+Defines a recursive function to print the Huffman codes of all characters in the tree.
+
+10. new_val = val + str(node.huff)
+Appends the current node’s Huffman bit (0 or 1) to the prefix code (val).
+
+11. if node.left:
+If the node has a left child, recursively call the function for the left branch.
+
+12. if node.right:
+If the node has a right child, recursively call the function for the right branch.
+
+13.
+
+if not node.left and not node.right:
+    print(f"{node.symbol} -> {new_val}")
+
+
+If both left and right are None, the node is a leaf node (contains a character).
+The complete Huffman code is printed for that symbol.
+
+📦 4️⃣ Function to Collect Huffman Codes
+
+14.
+
+def get_codes(node, val='', codes=None):
+
+
+This function collects Huffman codes into a dictionary instead of printing them.
+
+15. if codes is None: codes = {}
+Initializes an empty dictionary to store symbol–code pairs.
+
+16. new_val = val + str(node.huff)
+Appends the Huffman bit (0 or 1) of the current node to the prefix.
+
+17. if node.left:
+Recursively go left to extend the code with a 0.
+
+18. if node.right:
+Recursively go right to extend the code with a 1.
+
+19.
+
+if not node.left and not node.right:
+    codes[node.symbol] = new_val
+If the node is a leaf, store the character and its code in the dictionary.
+20. return codes
+Returns the complete dictionary of Huffman codes.
+
+🧠 5️⃣ Main Function (Program Entry Point)
+21.
+
+if __name__ == "__main__":
+Ensures the code runs only when the script is executed directly, not imported.
+22. print("----- Huffman Coding -----")
+Prints the program title.
+🔡 6️⃣ Taking User Input
+
+23. n = int(input("Enter the number of characters: "))
+Takes the number of unique characters from the user.
+
+24.
+chars = []
+freq = []
+Creates two empty lists to store characters and their frequencies.
+
+25.
+for i in range(n):
+    ch = input(f"Enter character {i+1}: ")
+    f = int(input(f"Enter frequency of '{ch}': "))
+Takes user input for each character and its frequency (number of occurrences).
+
+26.
+chars.append(ch)
+freq.append(f)
+Adds each character and its frequency to their respective lists.
+
+🌳 7️⃣ Creating Initial Nodes
+27. nodes = []
+Initializes an empty list that will serve as a priority queue.
+
+28.
+for i in range(len(chars)):
+    heapq.heappush(nodes, Node(freq[i], chars[i]))
+Creates a Node for each character and frequency, then pushes it into the heap (priority queue).
+The heap always keeps the smallest frequency node at the top.
+🧮 8️⃣ Building the Huffman Tree
+
+29.
+while len(nodes) > 1:
+Repeats until there’s only one node left in the heap (the root of the tree).
+
+30.
+left = heapq.heappop(nodes)
+right = heapq.heappop(nodes)
+Removes the two nodes with the lowest frequencies from the heap.
+
+31.
+left.huff = 0
+right.huff = 1
+Assigns binary digits to each branch — 0 for left, 1 for right.
+
+32.
+new_node = Node(left.freq + right.freq, left.symbol + right.symbol, left, right)
+Creates a new parent node by combining the two smallest nodes.
+Its frequency = sum of both child frequencies.
+Its symbol = concatenation of child symbols (not needed for decoding, just for clarity).
+
+33.
+heapq.heappush(nodes, new_node)
+Pushes the new combined node back into the heap.
+This step is repeated until only one node remains — the root of the Huffman Tree.
+
+🧾 9️⃣ Printing Huffman Codes
+34.
+print("\nHuffman Codes for each character:")
+print("--------------------------------")
+Displays a heading for the Huffman codes.
+35. print_nodes(nodes[0])
+Recursively prints all Huffman codes using the root node.
+🧩 🔟 Storing Huffman Codes in a Dictionary
+36. huffman_codes = get_codes(nodes[0])
+Calls the get_codes() function to collect all Huffman codes into a dictionary.
+37.
+print("\nHuffman Codes for each character:")
+print("--------------------------------")
+for ch, code in huffman_codes.items():
+    print(f"{ch} -> {code}")
+Iterates through the dictionary and prints each character with its Huffman binary code.
+
+🧠 11️⃣ Displaying the Combined Huffman Sequence
+38.
+Combines all Huffman codes into one continuous binary sequence in the order of the user’s input.
+
+39.
+print("\nFull Huffman sequence (all characters combined):", full_sequence)
+Displays the final encoded binary sequence.

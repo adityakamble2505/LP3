@@ -1,0 +1,183 @@
+What is the Fibonacci Series?
+The Fibonacci Series is a sequence of numbers where each number is the sum of the two preceding ones.
+It starts with 0 and 1, and continues as:
+0,1,1,2,3,5,8,13,21,34,...
+Formula:
+F(n)=F(n−1)+F(n−2)
+with:
+F(0)=0,F(1)=1
+🔢 How it Works (Example)
+n	Fibonacci Number
+0	0
+1	1
+2	1 (0+1)
+3	2 (1+1)
+4	3 (1+2)
+5	5 (2+3)
+6	8 (3+5)
+and so on…
+The ratio of consecutive Fibonacci numbers approaches the Golden Ratio (φ):
+φ= 1+ root 5  / 2 = 1.618
+This is called Phi.
+Fibonacci numbers appear in recursive structures, growth patterns, and mathematical modeling.
+🌍 Real-World Applications of Fibonacci Series
+🪴 1. Nature and Biology
+Plants: The arrangement of leaves, petals, or seeds (e.g., sunflower, pinecones, and pineapples) often follows Fibonacci patterns.
+🌀 2. Architecture and Art
+
+Architects and artists use the Golden Ratio (1.618) derived from Fibonacci numbers to create visually pleasing designs.
+Example: The Parthenon, Mona Lisa, and Pyramids of Giza show golden ratio proportions.
+
+💹 3. Stock Market & Finance
+Traders use Fibonacci Retracement Levels (23.6%, 38.2%, 50%, 61.8%) to predict potential support and resistance levels in stock price movements.
+🖥️ 4. Computer Algorithms
+Fibonacci sequence is used to:
+Teach recursion and iteration concepts.
+Design efficient algorithms (like Fibonacci heaps in graph theory).
+Generate pseudo-random numbers.
+Study data structures and algorithm complexity.
+The spiral patterns in galaxies, hurricanes, and even the human ear reflect Fibonacci-based proportions
+
+💻 Line-by-Line Explanation – Fibonacci Series (Recursive & Non-Recursive)
+🧩 1) Importing the Required Library
+
+1. import time
+Imports the time module to measure the execution time of both recursive and non-recursive Fibonacci functions.
+
+🔁 2) Recursive Fibonacci Function
+
+2. def fib_recursive(n):
+Defines a function fib_recursive that computes the nth Fibonacci number using recursion.
+
+3. if n <= 1:
+Checks if the input n is either 0 or 1 (the base condition of recursion).
+
+4. return n
+If true, returns n (since Fibonacci of 0 = 0 and Fibonacci of 1 = 1).
+
+5. return fib_recursive(n - 1) + fib_recursive(n - 2)
+If n > 1, the function calls itself recursively to calculate the sum of the previous two Fibonacci numbers.
+This is based on the formula:
+F(n)=F(n−1)+F(n−2)
+✅ Example:
+fib_recursive(5) calls → fib_recursive(4) and fib_recursive(3) repeatedly.
+
+⚙️ 3) Non-Recursive (Iterative) Fibonacci Function
+
+6. def fib_non_recursive(n):
+Defines the iterative version of Fibonacci calculation.
+
+7. n1, n2 = 0, 1
+Initializes the first two Fibonacci numbers: 0 and 1.
+
+8. print(n1, n2, end=" ")
+Prints the first two numbers (0 and 1) on the same line.
+
+9. for i in range(2, n):
+Starts a loop from 2 to n-1 to generate the remaining Fibonacci numbers iteratively.
+
+10. n3 = n1 + n2
+Calculates the next Fibonacci number by adding the previous two numbers.
+
+11. print(n3, end=" ")
+Prints the next Fibonacci number on the same line.
+
+12. n1, n2 = n2, n3
+Updates the previous two numbers for the next iteration.
+(Second becomes first, new number becomes second).
+
+13. print()
+Prints a newline after finishing the loop.
+
+✅ Example:
+For n = 6 → Output: 0 1 1 2 3 5
+
+🧮 4) Main Function
+
+14. def main():
+Defines the main function where program execution begins.
+
+15. n = int(input("Enter the number of elements: "))
+Takes user input for the number of Fibonacci terms to generate.
+
+🔂 5) Recursive Fibonacci Execution
+
+16. print("\nFibonacci Sequence (Recursive): ", end="")
+Prints a heading for the recursive Fibonacci output.
+
+17. start1 = time.time()
+Records the starting time before running the recursive loop.
+
+18.
+
+for i in range(n):
+    print(fib_recursive(i), end=" ")
+Loops through 0 to n-1 and prints each Fibonacci number using the recursive function.
+
+19. end1 = time.time()
+Records the ending time after the recursive computation.
+
+20. time_recursive = (end1 - start1) * 1_000_000
+Calculates the total execution time in microseconds (1 second = 1,000,000 microseconds).
+
+⚙️ 6) Non-Recursive Fibonacci Execution
+
+21. print("\n\nFibonacci Sequence (Non-Recursive): ", end="")
+Prints a heading for the non-recursive Fibonacci output.
+
+22. start2 = time.time()
+Records the start time before running the iterative Fibonacci.
+
+23. fib_non_recursive(n)
+Calls the non-recursive Fibonacci function to print the sequence.
+
+24. end2 = time.time()
+Records the end time after the non-recursive execution finishes.
+
+25. time_nonrecursive = (end2 - start2) * 1_000_000
+Calculates the total execution time of the non-recursive version in microseconds.
+
+⏱️ 7) Time & Space Complexity Analysis
+
+26. print("\n=== Time and Space Complexity Analysis ===")
+Prints a section heading for complexity analysis.
+
+🧠 Recursive Analysis
+
+27. print(f"Recursive Time Taken: {time_recursive:.2f} microseconds")
+Displays the time taken by the recursive Fibonacci function.
+
+28. print("Recursive Time Complexity: O(2^n)")
+Time complexity of recursion is exponential, because each call spawns two more calls.
+
+29. print("Recursive Space Complexity: O(n)\n")
+Space complexity is O(n) due to the recursive function call stack.
+
+⚙️ Non-Recursive Analysis
+
+30. print(f"Non-Recursive Time Taken: {time_nonrecursive:.2f} microseconds")
+Displays the time taken by the iterative (non-recursive) Fibonacci function.
+
+31. print("Non-Recursive Time Complexity: O(n)")
+Time complexity is linear, as it performs one loop through the input.
+
+32. print("Non-Recursive Space Complexity: O(1)")
+Space complexity is constant, since only a few variables (n1, n2, n3) are used.
+
+🚀 8) Execution Entry Point
+
+33.
+
+if __name__ == "__main__":
+    main()
+
+This ensures the program runs only when executed directly, not when imported as a module.
+When the script is run, Python starts execution from the main() function.
+
+📘 Summary Table
+| Version           | Approach                       | Time Complexity | Space Complexity | Performance |
+| ----------------- | ------------------------------ | --------------- | ---------------- | ----------- |
+| **Recursive**     | Uses function calls repeatedly | O(2ⁿ)           | O(n)             | Slower      |
+| **Non-Recursive** | Uses loops (iteration)         | O(n)            | O(1)             | Faster      |
+
+
